@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EmerisStudentManagement_IceTask1_Prog7312")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+93a5689581d74a688f31215578999f982dab92f7")]
 [assembly: System.Reflection.AssemblyProductAttribute("EmerisStudentManagement_IceTask1_Prog7312")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EmerisStudentManagement_IceTask1_Prog7312")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
