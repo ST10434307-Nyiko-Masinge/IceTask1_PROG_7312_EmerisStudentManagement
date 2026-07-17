@@ -1,0 +1,80 @@
+@model EmerisStudentManagement_IceTask1_Prog7312.Models.StudentManagerViewModel
+@{
+    ViewData["Title"] = "Student Manager";
+}
+
+@* This page exposes every operation required by the custom student list. *@
+<div class="text-center mb-4">
+    <h1 class="display-4">Emeris Student Manager</h1>
+    <p class="lead">Add, insert, search, remove, and sort student records.</p>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.Message))
+{
+    <div class="alert alert-info">@Model.Message</div>
+}
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <section class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h4">Add or insert a student</h2>
+                <p class="text-muted small">Positions are zero-based. Leave the position blank when adding to the end.</p>
+                <form asp-action="Add" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="mb-3"><label asp-for="NewStudent.StudentNumber" class="form-label"></label><input asp-for="NewStudent.StudentNumber" class="form-control" /><span asp-validation-for="NewStudent.StudentNumber" class="text-danger"></span></div>
+                    <div class="mb-3"><label asp-for="NewStudent.FirstName" class="form-label"></label><input asp-for="NewStudent.FirstName" class="form-control" /><span asp-validation-for="NewStudent.FirstName" class="text-danger"></span></div>
+                    <div class="mb-3"><label asp-for="NewStudent.LastName" class="form-label"></label><input asp-for="NewStudent.LastName" class="form-control" /><span asp-validation-for="NewStudent.LastName" class="text-danger"></span></div>
+                    <div class="mb-3"><label asp-for="NewStudent.Programme" class="form-label"></label><input asp-for="NewStudent.Programme" class="form-control" /></div>
+                    <div class="mb-3"><label asp-for="InsertPosition" class="form-label">Insert position</label><input asp-for="InsertPosition" class="form-control" min="0" /></div>
+                    <button type="submit" class="btn btn-primary">Add to end</button>
+                    <button type="submit" class="btn btn-outline-primary" formaction="@Url.Action("Insert")">Insert at position</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="card shadow-sm mt-4">
+            <div class="card-body">
+                <h2 class="h4">Search student</h2>
+                <form asp-action="Search" method="post" class="d-flex gap-2">
+                    <input name="searchStudentNumber" value="@Model.SearchStudentNumber" class="form-control" placeholder="Student number" required />
+                    <button type="submit" class="btn btn-dark">Search</button>
+                </form>
+                @if (Model.SearchResult is not null)
+                {
+                    <div class="alert alert-success mt-3 mb-0"><strong>@Model.SearchResult.FirstName @Model.SearchResult.LastName</strong><br />@Model.SearchResult.StudentNumber · @Model.SearchResult.Programme</div>
+                }
+            </div>
+        </section>
+    </div>
+
+    <div class="col-lg-7">
+        <section class="card shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h4 mb-0">Student list (@Model.Students.Count)</h2>
+                    <form asp-action="Sort" method="post"><button type="submit" class="btn btn-outline-dark">Sort A-Z</button></form>
+                </div>
+                @if (Model.Students.Count == 0)
+                {
+                    <p class="text-muted">No students have been added yet.</p>
+                }
+                else
+                {
+                    <div class="table-responsive"><table class="table table-hover align-middle"><thead><tr><th>Position</th><th>Student</th><th>Number</th><th>Programme</th><th></th></tr></thead><tbody>
+                    @{ var position = 0; }
+                    @foreach (var student in Model.Students)
+                    {
+                        <tr><td>@position</td><td>@student.FirstName @student.LastName</td><td>@student.StudentNumber</td><td>@student.Programme</td><td><form asp-action="Remove" method="post"><input type="hidden" name="studentNumber" value="@student.StudentNumber" /><button type="submit" class="btn btn-sm btn-outline-danger">Remove</button></form></td></tr>
+                        position++;
+                    }
+                    </tbody></table></div>
+                }
+            </div>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

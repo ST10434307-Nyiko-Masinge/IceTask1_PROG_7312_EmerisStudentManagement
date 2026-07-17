@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "EmerisStudentManagement_IceTask1_Prog7312/1.0.0": {
+        "runtime": {
+          "EmerisStudentManagement_IceTask1_Prog7312.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "EmerisStudentManagement_IceTask1_Prog7312/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
